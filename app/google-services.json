@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "221831893348",
+    "project_id": "agentic-todo-list",
+    "storage_bucket": "agentic-todo-list.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:221831893348:android:86cac0e17ab7e6b79f6a71",
+        "android_client_info": {
+          "package_name": "com.example.todo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCX6SJLZnrdXeZKdiI_xV7nPB4l7g3YFtU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
