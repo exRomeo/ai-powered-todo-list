@@ -1,7 +1,6 @@
 package com.example.todo.frameworksndrivers.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,9 +30,8 @@ import com.example.todo.frameworksndrivers.ui.model.TodoUiModel
 fun TodoCard(todo: TodoUiModel, modifier: Modifier = Modifier) {
     val badgeColor = try { Color(android.graphics.Color.parseColor(todo.colorCode)) } catch (e: Exception) { Color.DarkGray }
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable { todo.onEdit() },
+        onClick = { todo.onEdit() },
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         border = BorderStroke(2.dp, badgeColor)

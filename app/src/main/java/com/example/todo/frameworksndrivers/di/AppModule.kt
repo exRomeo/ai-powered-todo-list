@@ -1,13 +1,30 @@
 package com.example.todo.frameworksndrivers.di
 
-import com.example.todo.frameworksndrivers.device.DeviceSourceImpl
-import com.example.todo.interfaceadapters.gateway.DevicePortImpl
-import com.example.todo.interfaceadapters.gateway.DeviceSource
-import com.example.todo.usecase.port.DevicePort
-import org.koin.android.ext.koin.androidContext
-import org.koin.dsl.module
+import android.content.Context
+import androidx.room.Room
+import com.example.todo.frameworksndrivers.local.room.PendingDeletionDao
+import com.example.todo.frameworksndrivers.local.room.TodoDao
+import com.example.todo.frameworksndrivers.local.room.TodoDatabase
+import com.google.firebase.firestore.FirebaseFirestore
+import org.koin.core.annotation.ComponentScan
+import org.koin.core.annotation.KoinApplication
+import org.koin.core.annotation.Module
+import org.koin.core.annotation.Single
 
-val appModule = module {
-    single<DeviceSource> { DeviceSourceImpl(androidContext()) }
-    single<DevicePort> { DevicePortImpl(get()) }
+@KoinApplication
+@Module
+@ComponentScan("com.example.todo")
+class AppModule {
+    @Single
+    fun provideDatabase(context: Context): TodoDatabase =
+        Room.databaseBuilder(context, TodoDatabase::class.java, "todo_db").build()
+
+    @Single
+    fun provideTodoDao(database: TodoDatabase): TodoDao = database.todoDao()
+
+    @Single
+    fun providePendingDeletionDao(database: TodoDatabase): PendingDeletionDao = database.pendingDeletionDao()
+
+    @Single
+    fun provideFirestore(): FirebaseFirestore = FirebaseFirestore.getInstance()
 }

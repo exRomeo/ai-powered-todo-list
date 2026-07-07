@@ -6,7 +6,9 @@ import com.example.todo.usecase.port.TodoPort
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import org.koin.core.annotation.Factory
 
+@Factory
 class GetTodosUseCase(
     private val todoPort: TodoPort,
     private val devicePort: DevicePort

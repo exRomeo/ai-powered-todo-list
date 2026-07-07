@@ -3,6 +3,7 @@ package com.example.todo.frameworksndrivers.remote.firestore
 import com.example.todo.frameworksndrivers.models.TodoFirestoreDto
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
+import org.koin.core.annotation.Single
 
 interface FirestoreService {
     suspend fun saveDocument(dto: TodoFirestoreDto): Result<Unit>
@@ -10,6 +11,7 @@ interface FirestoreService {
     suspend fun getDocumentsByDevice(deviceId: String): Result<List<TodoFirestoreDto>>
 }
 
+@Single(binds = [FirestoreService::class])
 class FirestoreServiceImpl(
     private val firestore: FirebaseFirestore
 ) : FirestoreService {

@@ -33,18 +33,15 @@ import com.example.todo.frameworksndrivers.ui.model.AddEditUiState
 import com.example.todo.interfaceadapters.viewmodel.AddEditNavigationEvent
 import com.example.todo.interfaceadapters.viewmodel.AddEditTodoViewModel
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun AddEditTodoScreen(
     todoId: String?,
     onNavigateBack: () -> Unit,
-    viewModel: AddEditTodoViewModel = koinViewModel()
 ) {
+    val viewModel: AddEditTodoViewModel = koinViewModel { parametersOf(todoId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-
-    LaunchedEffect(todoId) {
-        viewModel.loadTodo(todoId)
-    }
 
     LaunchedEffect(viewModel) {
         viewModel.navEvents.collect { event ->

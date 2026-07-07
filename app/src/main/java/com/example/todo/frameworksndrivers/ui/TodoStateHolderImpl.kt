@@ -14,7 +14,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import org.koin.core.annotation.Factory
 
+@Factory
 class TodoListStateHolderImpl : TodoStateHolder<TodoListUiState, TodoListEvent> {
     private val _state = MutableStateFlow(
         TodoListUiState(
@@ -24,7 +26,7 @@ class TodoListStateHolderImpl : TodoStateHolder<TodoListUiState, TodoListEvent> 
     )
     override val state: StateFlow<TodoListUiState> = _state.asStateFlow()
 
-    private val _eventChannel = Channel<TodoListEvent>(Channel.BUFFERED)
+    private val _eventChannel = Channel<TodoListEvent>(Channel.UNLIMITED)
     override val events: Flow<TodoListEvent> = _eventChannel.receiveAsFlow()
 
     private fun trySendEvent(event: TodoListEvent) {
@@ -71,6 +73,7 @@ class TodoListStateHolderImpl : TodoStateHolder<TodoListUiState, TodoListEvent> 
     }
 }
 
+@Factory
 class AddEditStateHolderImpl : TodoStateHolder<AddEditUiState, AddEditTodoEvent> {
     private val _state = MutableStateFlow(
         AddEditUiState(

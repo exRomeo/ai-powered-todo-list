@@ -5,7 +5,9 @@ import com.example.todo.entity.models.Priority
 import com.example.todo.usecase.port.DevicePort
 import com.example.todo.usecase.port.TodoPort
 import java.util.UUID
+import org.koin.core.annotation.Factory
 
+@Factory
 class AddTodoUseCase(
     private val todoPort: TodoPort,
     private val devicePort: DevicePort

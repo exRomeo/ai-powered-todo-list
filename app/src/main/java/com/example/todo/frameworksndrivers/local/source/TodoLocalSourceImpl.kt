@@ -7,9 +7,11 @@ import com.example.todo.frameworksndrivers.local.room.TodoDao
 import com.example.todo.frameworksndrivers.models.PendingDeletionEntity
 import com.example.todo.frameworksndrivers.models.TodoRoomEntity
 import com.example.todo.interfaceadapters.port.TodoLocalSource
+import org.koin.core.annotation.Single
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
+@Single(binds = [TodoLocalSource::class])
 class TodoLocalSourceImpl(
     private val todoDao: TodoDao,
     private val pendingDao: PendingDeletionDao

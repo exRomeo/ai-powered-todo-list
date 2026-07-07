@@ -28,6 +28,9 @@ import com.example.todo.frameworksndrivers.ui.components.TodoCard
 import com.example.todo.frameworksndrivers.ui.model.TodoListUiState
 import com.example.todo.interfaceadapters.viewmodel.TodoListNavigationEvent
 import com.example.todo.interfaceadapters.viewmodel.TodoListViewModel
+import kotlinx.coroutines.flow.last
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,12 +43,12 @@ fun TodoListScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
-        viewModel.navEvents.collect { event ->
+        viewModel.navEvents.onEach { event ->
             when (event) {
                 is TodoListNavigationEvent.NavigateToAdd -> onNavigateToAdd()
                 is TodoListNavigationEvent.NavigateToEdit -> onNavigateToEdit(event.id)
             }
-        }
+        }.launchIn(this)
     }
 
     TodoListContent(state = state)

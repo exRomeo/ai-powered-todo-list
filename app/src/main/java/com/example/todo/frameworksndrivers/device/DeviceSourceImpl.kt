@@ -4,10 +4,12 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.example.todo.interfaceadapters.gateway.DeviceSource
+import org.koin.core.annotation.Single
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
+@Single(binds = [DeviceSource::class])
 class DeviceSourceImpl(
     private val context: Context
 ) : DeviceSource {

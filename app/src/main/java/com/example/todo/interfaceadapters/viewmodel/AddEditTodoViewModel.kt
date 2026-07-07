@@ -13,12 +13,16 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.KoinViewModel
+import org.koin.core.annotation.InjectedParam
 
 sealed interface AddEditNavigationEvent {
     data object NavigateBack : AddEditNavigationEvent
 }
 
+@KoinViewModel
 class AddEditTodoViewModel(
+    @InjectedParam private val todoId: String?,
     private val stateHolder: AddEditStateHolderImpl,
     private val addTodoUseCase: AddTodoUseCase,
     private val updateTodoUseCase: UpdateTodoUseCase,
@@ -30,11 +34,14 @@ class AddEditTodoViewModel(
     private val _navEvents = Channel<AddEditNavigationEvent>(Channel.BUFFERED)
     val navEvents: Flow<AddEditNavigationEvent> = _navEvents.receiveAsFlow()
 
-    private var currentTodoId: String? = null
+    private var currentTodoId: String? = todoId
     private var originalTodo: com.example.todo.entity.TodoItem? = null
 
     init {
         observeEvents()
+        if (todoId != null) {
+            loadTodo(todoId)
+        }
     }
 
     fun loadTodo(id: String?) {

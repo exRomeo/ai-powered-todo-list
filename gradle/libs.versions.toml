@@ -10,6 +10,8 @@ kotlin = "2.4.0"
 composeBom = "2026.06.01"
 room = "2.8.4"
 koin = "4.2.2"
+koinAnnotations = "4.2.2"
+koinCompilerPlugin = "1.0.1"
 navigationCompose = "2.9.8"
 firebaseBom = "34.15.0"
 kotlinxSerialization = "1.11.0"
@@ -45,6 +47,7 @@ koin-androidx-compose = { group = "io.insert-koin", name = "koin-androidx-compos
 koin-androidx-compose-navigation = { group = "io.insert-koin", name = "koin-androidx-compose-navigation", version.ref = "koin" }
 koin-test = { group = "io.insert-koin", name = "koin-test", version.ref = "koin" }
 koin-test-junit4 = { group = "io.insert-koin", name = "koin-test-junit4", version.ref = "koin" }
+koin-annotations = { group = "io.insert-koin", name = "koin-annotations", version.ref = "koinAnnotations" }
 # Navigation Compose (Nav3) & Serialization
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
@@ -63,4 +66,6 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+koin-compiler-plugin = { id = "io.insert-koin.compiler.plugin", version.ref = "koinCompilerPlugin" }
+
 

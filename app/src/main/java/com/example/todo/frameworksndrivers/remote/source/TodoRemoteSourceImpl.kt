@@ -5,7 +5,9 @@ import com.example.todo.entity.models.Priority
 import com.example.todo.frameworksndrivers.models.TodoFirestoreDto
 import com.example.todo.frameworksndrivers.remote.firestore.FirestoreService
 import com.example.todo.interfaceadapters.port.TodoRemoteSource
+import org.koin.core.annotation.Single
 
+@Single(binds = [TodoRemoteSource::class])
 class TodoRemoteSourceImpl(
     private val firestoreService: FirestoreService
 ) : TodoRemoteSource {

@@ -1,7 +1,5 @@
 package com.example.todo.frameworksndrivers.appfunctions
 
-import com.example.todo.entity.TodoItem
-
 /**
  * Gateway contract for interacting with remote Firebase App Functions (Cloud Functions).
  *

@@ -4,8 +4,10 @@ import com.example.todo.entity.TodoItem
 import com.example.todo.interfaceadapters.port.TodoLocalSource
 import com.example.todo.interfaceadapters.port.TodoRemoteSource
 import com.example.todo.usecase.port.TodoPort
+import org.koin.core.annotation.Single
 import kotlinx.coroutines.flow.Flow
 
+@Single(binds = [TodoPort::class])
 class TodoPortImpl(
     private val localSource: TodoLocalSource,
     private val remoteSource: TodoRemoteSource

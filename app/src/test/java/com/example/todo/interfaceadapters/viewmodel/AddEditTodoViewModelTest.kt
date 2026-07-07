@@ -64,9 +64,8 @@ class AddEditTodoViewModelTest {
         val stateHolder = AddEditStateHolderImpl()
         val addTodo = AddTodoUseCase(port, FakeDevicePort())
         val updateTodo = UpdateTodoUseCase(port)
-        val viewModel = AddEditTodoViewModel(stateHolder, addTodo, updateTodo, port)
+        val viewModel = AddEditTodoViewModel("1", stateHolder, addTodo, updateTodo, port)
 
-        viewModel.loadTodo("1")
         advanceUntilIdle()
 
         assertEquals("Existing Title", viewModel.state.value.title)
@@ -80,7 +79,7 @@ class AddEditTodoViewModelTest {
         val stateHolder = AddEditStateHolderImpl()
         val addTodo = AddTodoUseCase(port, FakeDevicePort())
         val updateTodo = UpdateTodoUseCase(port)
-        val viewModel = AddEditTodoViewModel(stateHolder, addTodo, updateTodo, port)
+        val viewModel = AddEditTodoViewModel(null, stateHolder, addTodo, updateTodo, port)
 
         viewModel.state.value.onSave()
         advanceUntilIdle()
@@ -95,7 +94,7 @@ class AddEditTodoViewModelTest {
         val stateHolder = AddEditStateHolderImpl()
         val addTodo = AddTodoUseCase(port, FakeDevicePort())
         val updateTodo = UpdateTodoUseCase(port)
-        val viewModel = AddEditTodoViewModel(stateHolder, addTodo, updateTodo, port)
+        val viewModel = AddEditTodoViewModel(null, stateHolder, addTodo, updateTodo, port)
 
         viewModel.state.value.onTitleChange("New Task")
         advanceUntilIdle()

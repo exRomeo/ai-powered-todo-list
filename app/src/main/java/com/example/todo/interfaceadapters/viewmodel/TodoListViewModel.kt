@@ -15,12 +15,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.KoinViewModel
 
 sealed interface TodoListNavigationEvent {
     data object NavigateToAdd : TodoListNavigationEvent
     data class NavigateToEdit(val id: String) : TodoListNavigationEvent
 }
 
+@KoinViewModel
 class TodoListViewModel(
     private val stateHolder: TodoListStateHolderImpl,
     private val getTodosUseCase: GetTodosUseCase,
@@ -31,7 +33,7 @@ class TodoListViewModel(
 
     val state: StateFlow<TodoListUiState> = stateHolder.state
 
-    private val _navEvents = Channel<TodoListNavigationEvent>(Channel.BUFFERED)
+    private val _navEvents = Channel<TodoListNavigationEvent>(Channel.UNLIMITED)
     val navEvents: Flow<TodoListNavigationEvent> = _navEvents.receiveAsFlow()
 
     private var currentTodos = listOf<TodoItem>()
