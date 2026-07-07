@@ -1,0 +1,129 @@
+package com.example.todo.frameworksndrivers.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.todo.entity.models.Priority
+import com.example.todo.frameworksndrivers.ui.components.ColorPicker
+import com.example.todo.frameworksndrivers.ui.model.AddEditUiState
+import com.example.todo.interfaceadapters.viewmodel.AddEditNavigationEvent
+import com.example.todo.interfaceadapters.viewmodel.AddEditTodoViewModel
+import org.koin.androidx.compose.koinViewModel
+
+@Composable
+fun AddEditTodoScreen(
+    todoId: String?,
+    onNavigateBack: () -> Unit,
+    viewModel: AddEditTodoViewModel = koinViewModel()
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(todoId) {
+        viewModel.loadTodo(todoId)
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.navEvents.collect { event ->
+            when (event) {
+                is AddEditNavigationEvent.NavigateBack -> onNavigateBack()
+            }
+        }
+    }
+
+    AddEditContent(state = state, isEditing = todoId != null)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddEditContent(state: AddEditUiState, isEditing: Boolean) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(if (isEditing) "Edit Todo" else "New Todo") },
+                navigationIcon = {
+                    IconButton(onClick = { state.onBack() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            OutlinedTextField(
+                value = state.title,
+                onValueChange = { state.onTitleChange(it) },
+                label = { Text("Title") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
+            )
+            OutlinedTextField(
+                value = state.description,
+                onValueChange = { state.onDescriptionChange(it) },
+                label = { Text("Description") },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 3
+            )
+            Text("Priority", style = MaterialTheme.typography.titleSmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Priority.entries.forEach { prio ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = state.priority == prio,
+                            onClick = { state.onPriorityChange(prio) }
+                        )
+                        Text(prio.name)
+                    }
+                }
+            }
+            Text("Color Tag", style = MaterialTheme.typography.titleSmall)
+            ColorPicker(
+                selectedColorCode = state.colorCode,
+                onColorSelected = { state.onColorChange(it) }
+            )
+            if (state.errorMessage != null) {
+                Text(
+                    text = state.errorMessage,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            Button(
+                onClick = { state.onSave() },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Save Todo")
+            }
+        }
+    }
+}
