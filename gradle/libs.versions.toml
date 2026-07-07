@@ -13,7 +13,7 @@ koin = "4.2.2"
 navigationCompose = "2.9.8"
 firebaseBom = "34.15.0"
 kotlinxSerialization = "1.11.0"
-kotlinxCoroutines = "1.9.0"
+kotlinxCoroutines = "1.11.0"
 ksp = "2.3.9"
 googleServices = "4.5.0"
 
@@ -45,6 +45,7 @@ koin-androidx-compose-navigation = { group = "io.insert-koin", name = "koin-andr
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutines" }
 # Firebase & Cloud Functions
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
