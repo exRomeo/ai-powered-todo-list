@@ -1,0 +1,23 @@
+package com.example.todo.frameworksndrivers.ui.model
+
+import com.example.todo.entity.models.Priority
+
+data class AddEditUiState(
+    val isLoading: Boolean = false,
+    val title: String = "",
+    val description: String = "",
+    val priority: Priority = Priority.MEDIUM,
+    val category: String = "General",
+    val colorCode: String = "#FF202124",
+    val dueDate: Long? = null,
+    val errorMessage: String? = null,
+    val isSaved: Boolean = false,
+    val onTitleChange: (String) -> Unit = {},
+    val onDescriptionChange: (String) -> Unit = {},
+    val onPriorityChange: (Priority) -> Unit = {},
+    val onCategoryChange: (String) -> Unit = {},
+    val onColorChange: (String) -> Unit = {},
+    val onDueDateChange: (Long?) -> Unit = {},
+    val onSave: () -> Unit = {},
+    val onBack: () -> Unit = {}
+)
