@@ -1,5 +1,6 @@
-package com.example.todo.frameworksndrivers.ui
+package com.example.todo.modules.addedit.frameworksndrivers.ui.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,13 +26,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.ui.components.ColorPicker
-import com.example.todo.frameworksndrivers.ui.model.AddEditUiState
-import com.example.todo.interfaceadapters.viewmodel.AddEditNavigationEvent
-import com.example.todo.interfaceadapters.viewmodel.AddEditTodoViewModel
+import com.example.todo.modules.addedit.frameworksndrivers.ui.models.AddEditUiState
+import com.example.todo.modules.addedit.frameworksndrivers.ui.screen.components.ColorPicker
+import com.example.todo.modules.addedit.interfaceadapters.viewmodel.AddEditTodoViewModel
+import com.example.todo.modules.addedit.interfaceadapters.viewmodel.events.AddEditTodoViewModelEvents
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -42,11 +44,15 @@ fun AddEditTodoScreen(
 ) {
     val viewModel: AddEditTodoViewModel = koinViewModel { parametersOf(todoId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     LaunchedEffect(viewModel) {
         viewModel.navEvents.collect { event ->
             when (event) {
-                is AddEditNavigationEvent.NavigateBack -> onNavigateBack()
+                is AddEditTodoViewModelEvents.NavigateUp -> onNavigateBack()
+                is AddEditTodoViewModelEvents.ShowToast -> {
+                    Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

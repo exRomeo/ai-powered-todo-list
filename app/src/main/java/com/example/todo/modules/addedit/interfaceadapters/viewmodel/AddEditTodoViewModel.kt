@@ -1,38 +1,35 @@
-package com.example.todo.interfaceadapters.viewmodel
+package com.example.todo.modules.addedit.interfaceadapters.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.todo.frameworksndrivers.ui.AddEditStateHolderImpl
-import com.example.todo.frameworksndrivers.ui.model.AddEditUiState
-import com.example.todo.interfaceadapters.viewmodel.event.AddEditTodoEvent
+import com.example.todo.modules.addedit.frameworksndrivers.ui.models.AddEditUiState
+import com.example.todo.modules.addedit.interfaceadapters.port.AddEditTodoStateHolder
+import com.example.todo.modules.addedit.interfaceadapters.port.events.AddEditTodoStateHolderEvents
+import com.example.todo.modules.addedit.interfaceadapters.viewmodel.events.AddEditTodoViewModelEvents
 import com.example.todo.usecase.AddTodoUseCase
+import com.example.todo.usecase.GetTodoByIdUseCase
 import com.example.todo.usecase.UpdateTodoUseCase
-import com.example.todo.usecase.port.TodoPort
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.KoinViewModel
 import org.koin.core.annotation.InjectedParam
-
-sealed interface AddEditNavigationEvent {
-    data object NavigateBack : AddEditNavigationEvent
-}
+import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 class AddEditTodoViewModel(
     @InjectedParam private val todoId: String?,
-    private val stateHolder: AddEditStateHolderImpl,
+    private val stateHolder: AddEditTodoStateHolder,
     private val addTodoUseCase: AddTodoUseCase,
     private val updateTodoUseCase: UpdateTodoUseCase,
-    private val todoPort: TodoPort
+    private val getTodoByIdUseCase: GetTodoByIdUseCase
 ) : ViewModel() {
 
     val state: StateFlow<AddEditUiState> = stateHolder.state
 
-    private val _navEvents = Channel<AddEditNavigationEvent>(Channel.BUFFERED)
-    val navEvents: Flow<AddEditNavigationEvent> = _navEvents.receiveAsFlow()
+    private val _navEvents = Channel<AddEditTodoViewModelEvents>(Channel.UNLIMITED)
+    val navEvents: Flow<AddEditTodoViewModelEvents> = _navEvents.receiveAsFlow()
 
     private var currentTodoId: String? = todoId
     private var originalTodo: com.example.todo.entity.TodoItem? = null
@@ -49,7 +46,8 @@ class AddEditTodoViewModel(
         currentTodoId = id
         viewModelScope.launch {
             stateHolder.setLoading()
-            val item = todoPort.getTodoById(id)
+            val result = getTodoByIdUseCase(id)
+            val item = result.getOrNull()
             if (item != null) {
                 originalTodo = item
                 stateHolder.updateFields(
@@ -60,6 +58,8 @@ class AddEditTodoViewModel(
                     colorCode = item.colorCode,
                     dueDate = item.dueDate
                 )
+            } else {
+                stateHolder.setError(result.exceptionOrNull()?.message ?: "Todo not found")
             }
         }
     }
@@ -68,28 +68,28 @@ class AddEditTodoViewModel(
         viewModelScope.launch {
             stateHolder.events.collect { event ->
                 when (event) {
-                    is AddEditTodoEvent.BackClicked -> {
-                        _navEvents.trySend(AddEditNavigationEvent.NavigateBack)
+                    is AddEditTodoStateHolderEvents.BackClicked -> {
+                        _navEvents.trySend(AddEditTodoViewModelEvents.NavigateUp)
                     }
-                    is AddEditTodoEvent.CategoryChanged -> {
+                    is AddEditTodoStateHolderEvents.CategoryChanged -> {
                         stateHolder.updateFields(category = event.category)
                     }
-                    is AddEditTodoEvent.ColorChanged -> {
+                    is AddEditTodoStateHolderEvents.ColorChanged -> {
                         stateHolder.updateFields(colorCode = event.colorCode)
                     }
-                    is AddEditTodoEvent.DescriptionChanged -> {
+                    is AddEditTodoStateHolderEvents.DescriptionChanged -> {
                         stateHolder.updateFields(description = event.description)
                     }
-                    is AddEditTodoEvent.DueDateChanged -> {
+                    is AddEditTodoStateHolderEvents.DueDateChanged -> {
                         stateHolder.updateFields(dueDate = event.dueDate)
                     }
-                    is AddEditTodoEvent.PriorityChanged -> {
+                    is AddEditTodoStateHolderEvents.PriorityChanged -> {
                         stateHolder.updateFields(priority = event.priority)
                     }
-                    is AddEditTodoEvent.TitleChanged -> {
+                    is AddEditTodoStateHolderEvents.TitleChanged -> {
                         stateHolder.updateFields(title = event.title)
                     }
-                    is AddEditTodoEvent.SaveClicked -> {
+                    is AddEditTodoStateHolderEvents.SaveClicked -> {
                         saveTodo()
                     }
                 }
@@ -97,11 +97,11 @@ class AddEditTodoViewModel(
         }
     }
 
-    private suspend fun saveTodo() {
+    private fun saveTodo() = viewModelScope.launch {
         val currentState = state.value
         if (currentState.title.isBlank()) {
             stateHolder.setError("Title cannot be blank")
-            return
+            return@launch
         }
         stateHolder.setLoading()
         val result = if (currentTodoId == null) {
@@ -133,9 +133,11 @@ class AddEditTodoViewModel(
 
         if (result.isSuccess) {
             stateHolder.updateFields(isSaved = true)
-            _navEvents.trySend(AddEditNavigationEvent.NavigateBack)
+            _navEvents.trySend(AddEditTodoViewModelEvents.NavigateUp)
         } else {
-            stateHolder.setError(result.exceptionOrNull()?.message ?: "Failed to save")
+            val message = result.exceptionOrNull()?.message ?: "Failed to save"
+            stateHolder.setError(message)
+            _navEvents.trySend(AddEditTodoViewModelEvents.ShowToast(message))
         }
     }
 }

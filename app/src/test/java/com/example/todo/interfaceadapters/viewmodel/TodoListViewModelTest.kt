@@ -2,7 +2,7 @@ package com.example.todo.interfaceadapters.viewmodel
 
 import com.example.todo.entity.TodoItem
 import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.ui.TodoListStateHolderImpl
+import com.example.todo.frameworksndrivers.ui.screen.TodoListStateHolderImpl
 import com.example.todo.usecase.DeleteTodoUseCase
 import com.example.todo.usecase.GetTodosUseCase
 import com.example.todo.usecase.SyncTodosUseCase
@@ -38,7 +38,7 @@ class TodoListViewModelTest {
             TodoItem("1", "Test Task", "Desc", false, 0L, 0L, "dev", null, Priority.HIGH, "Work", "#FFF")
         )
         override fun observeTodos(ownerDeviceId: String): Flow<List<TodoItem>> = flowOf(items)
-        override suspend fun getTodoById(id: String): TodoItem? = items.find { it.id == id }
+        override suspend fun getTodoById(id: String): Result<TodoItem> = items.find { it.id == id }?.let { Result.success(it) } ?: Result.failure(NoSuchElementException())
         override suspend fun saveTodo(todo: TodoItem): Result<Unit> {
             items.removeIf { it.id == todo.id }
             items.add(todo)

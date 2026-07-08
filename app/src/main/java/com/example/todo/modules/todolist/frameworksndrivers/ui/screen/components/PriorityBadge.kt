@@ -1,4 +1,4 @@
-package com.example.todo.frameworksndrivers.ui.components
+package com.example.todo.modules.todolist.frameworksndrivers.ui.screen.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding

@@ -10,12 +10,10 @@ class SyncTodosUseCase(
     private val devicePort: DevicePort
 ) {
     suspend operator fun invoke(): Result<Unit> {
-        return try {
+        return runCatching {
             val deviceId = devicePort.getDeviceId()
             todoPort.syncOfflineDeletions()
             todoPort.pullRemoteTodos(deviceId)
-        } catch (e: Exception) {
-            Result.failure(e)
         }
     }
 }

@@ -7,8 +7,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.example.todo.frameworksndrivers.ui.AddEditTodoScreen
-import com.example.todo.frameworksndrivers.ui.TodoListScreen
+import com.example.todo.modules.addedit.frameworksndrivers.ui.screen.AddEditTodoScreen
+import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.TodoListScreen
 import kotlinx.serialization.Serializable
 
 @Serializable

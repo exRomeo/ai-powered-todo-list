@@ -1,5 +1,6 @@
-package com.example.todo.frameworksndrivers.ui
+package com.example.todo.modules.todolist.frameworksndrivers.ui.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -22,15 +23,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.todo.frameworksndrivers.ui.components.TodoCard
-import com.example.todo.frameworksndrivers.ui.model.TodoListUiState
-import com.example.todo.interfaceadapters.viewmodel.TodoListNavigationEvent
-import com.example.todo.interfaceadapters.viewmodel.TodoListViewModel
-import kotlinx.coroutines.flow.last
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import com.example.todo.modules.todolist.frameworksndrivers.ui.models.TodoListUiState
+import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.components.TodoCard
+import com.example.todo.modules.todolist.interfaceadapters.viewmodel.TodoListViewModel
+import com.example.todo.modules.todolist.interfaceadapters.viewmodel.events.TodoListViewModelEvents
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,14 +40,18 @@ fun TodoListScreen(
     viewModel: TodoListViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     LaunchedEffect(viewModel) {
-        viewModel.navEvents.onEach { event ->
+        viewModel.navEvents.collect { event ->
             when (event) {
-                is TodoListNavigationEvent.NavigateToAdd -> onNavigateToAdd()
-                is TodoListNavigationEvent.NavigateToEdit -> onNavigateToEdit(event.id)
+                is TodoListViewModelEvents.OpenAddTodo -> onNavigateToAdd()
+                is TodoListViewModelEvents.OpenEditTodo -> onNavigateToEdit(event.todoId)
+                is TodoListViewModelEvents.ShowToast -> {
+                    Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
+                }
             }
-        }.launchIn(this)
+        }
     }
 
     TodoListContent(state = state)

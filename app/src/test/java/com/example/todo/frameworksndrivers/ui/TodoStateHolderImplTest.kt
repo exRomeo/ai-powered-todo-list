@@ -2,8 +2,10 @@ package com.example.todo.frameworksndrivers.ui
 
 import com.example.todo.entity.TodoItem
 import com.example.todo.entity.models.Priority
-import com.example.todo.interfaceadapters.viewmodel.event.AddEditTodoEvent
-import com.example.todo.interfaceadapters.viewmodel.event.TodoListEvent
+import com.example.todo.frameworksndrivers.ui.screen.AddEditTodoStateHolderImpl
+import com.example.todo.frameworksndrivers.ui.screen.TodoListStateHolderImpl
+import com.example.todo.interfaceadapters.port.events.AddEditTodoStateHolderEvents
+import com.example.todo.interfaceadapters.port.events.TodoListStateHolderEvents
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -32,24 +34,24 @@ class TodoStateHolderImplTest {
 
         // Test interaction callbacks send events
         state.todos[0].onToggleComplete()
-        assertEquals(TodoListEvent.ToggleComplete("1"), stateHolder.events.first())
+        assertEquals(TodoListStateHolderEvents.ToggleComplete("1"), stateHolder.events.first())
 
         state.todos[0].onDelete()
-        assertEquals(TodoListEvent.DeleteTodo("1"), stateHolder.events.first())
+        assertEquals(TodoListStateHolderEvents.DeleteTodo("1"), stateHolder.events.first())
 
         state.todos[0].onEdit()
-        assertEquals(TodoListEvent.EditTodo("1"), stateHolder.events.first())
+        assertEquals(TodoListStateHolderEvents.EditTodo("1"), stateHolder.events.first())
 
         state.onAddClick()
-        assertEquals(TodoListEvent.AddTodoClick, stateHolder.events.first())
+        assertEquals(TodoListStateHolderEvents.AddTodoClick, stateHolder.events.first())
 
         state.onRefresh()
-        assertEquals(TodoListEvent.RefreshSync, stateHolder.events.first())
+        assertEquals(TodoListStateHolderEvents.RefreshSync, stateHolder.events.first())
     }
 
     @Test
     fun testAddEditStateHolderUpdateFieldsAndEvents() = runTest {
-        val stateHolder = AddEditStateHolderImpl()
+        val stateHolder = AddEditTodoStateHolderImpl()
         assertFalse(stateHolder.state.value.isLoading)
         assertEquals("", stateHolder.state.value.title)
 
@@ -59,9 +61,9 @@ class TodoStateHolderImplTest {
         assertEquals("General", stateHolder.state.value.category) // unchanged
 
         stateHolder.state.value.onTitleChange("Updated Title")
-        assertEquals(AddEditTodoEvent.TitleChanged("Updated Title"), stateHolder.events.first())
+        assertEquals(AddEditTodoStateHolderEvents.TitleChanged("Updated Title"), stateHolder.events.first())
 
         stateHolder.state.value.onSave()
-        assertEquals(AddEditTodoEvent.SaveClicked, stateHolder.events.first())
+        assertEquals(AddEditTodoStateHolderEvents.SaveClicked, stateHolder.events.first())
     }
 }

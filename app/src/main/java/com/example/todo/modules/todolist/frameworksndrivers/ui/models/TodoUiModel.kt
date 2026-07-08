@@ -1,4 +1,4 @@
-package com.example.todo.frameworksndrivers.ui.model
+package com.example.todo.modules.todolist.frameworksndrivers.ui.models
 
 import com.example.todo.entity.models.Priority
 

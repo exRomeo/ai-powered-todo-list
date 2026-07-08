@@ -15,7 +15,7 @@ class AddTodoUseCaseTest {
     class FakeTodoPort : TodoPort {
         val savedTodos = mutableListOf<TodoItem>()
         override fun observeTodos(ownerDeviceId: String): Flow<List<TodoItem>> = flowOf(savedTodos)
-        override suspend fun getTodoById(id: String): TodoItem? = savedTodos.find { it.id == id }
+        override suspend fun getTodoById(id: String): Result<TodoItem> = savedTodos.find { it.id == id }?.let { Result.success(it) } ?: Result.failure(NoSuchElementException())
         override suspend fun saveTodo(todo: TodoItem): Result<Unit> {
             savedTodos.add(todo)
             return Result.success(Unit)

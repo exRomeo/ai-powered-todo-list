@@ -1,4 +1,4 @@
-package com.example.todo.frameworksndrivers.ui.components
+package com.example.todo.modules.todolist.frameworksndrivers.ui.screen.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
@@ -24,7 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import com.example.todo.frameworksndrivers.ui.model.TodoUiModel
+import com.example.todo.modules.todolist.frameworksndrivers.ui.models.TodoUiModel
 
 @Composable
 fun TodoCard(todo: TodoUiModel, modifier: Modifier = Modifier) {

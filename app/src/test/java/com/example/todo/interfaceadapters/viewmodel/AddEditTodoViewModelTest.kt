@@ -2,11 +2,13 @@ package com.example.todo.interfaceadapters.viewmodel
 
 import com.example.todo.entity.TodoItem
 import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.ui.AddEditStateHolderImpl
+import com.example.todo.frameworksndrivers.ui.screen.AddEditTodoStateHolderImpl
 import com.example.todo.usecase.AddTodoUseCase
+import com.example.todo.usecase.GetTodoByIdUseCase
 import com.example.todo.usecase.UpdateTodoUseCase
 import com.example.todo.usecase.port.DevicePort
 import com.example.todo.usecase.port.TodoPort
+import com.example.todo.interfaceadapters.viewmodel.events.AddEditTodoViewModelEvents
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -37,7 +39,7 @@ class AddEditTodoViewModelTest {
     class FakeTodoPort : TodoPort {
         val items = mutableListOf<TodoItem>()
         override fun observeTodos(ownerDeviceId: String): Flow<List<TodoItem>> = flowOf(items)
-        override suspend fun getTodoById(id: String): TodoItem? = items.find { it.id == id }
+        override suspend fun getTodoById(id: String): Result<TodoItem> = items.find { it.id == id }?.let { Result.success(it) } ?: Result.failure(NoSuchElementException())
         override suspend fun saveTodo(todo: TodoItem): Result<Unit> {
             items.removeIf { it.id == todo.id }
             items.add(todo)
@@ -61,10 +63,11 @@ class AddEditTodoViewModelTest {
         val existing = TodoItem("1", "Existing Title", "Existing Desc", false, 0L, 0L, "dev", null, Priority.HIGH, "Work", "#FFF")
         port.items.add(existing)
 
-        val stateHolder = AddEditStateHolderImpl()
+        val stateHolder = AddEditTodoStateHolderImpl()
         val addTodo = AddTodoUseCase(port, FakeDevicePort())
         val updateTodo = UpdateTodoUseCase(port)
-        val viewModel = AddEditTodoViewModel("1", stateHolder, addTodo, updateTodo, port)
+        val getTodoById = GetTodoByIdUseCase(port)
+        val viewModel = AddEditTodoViewModel("1", stateHolder, addTodo, updateTodo, getTodoById)
 
         advanceUntilIdle()
 
@@ -76,10 +79,11 @@ class AddEditTodoViewModelTest {
     @Test
     fun testSaveNewTodoValidationFailure() = runTest {
         val port = FakeTodoPort()
-        val stateHolder = AddEditStateHolderImpl()
+        val stateHolder = AddEditTodoStateHolderImpl()
         val addTodo = AddTodoUseCase(port, FakeDevicePort())
         val updateTodo = UpdateTodoUseCase(port)
-        val viewModel = AddEditTodoViewModel(null, stateHolder, addTodo, updateTodo, port)
+        val getTodoById = GetTodoByIdUseCase(port)
+        val viewModel = AddEditTodoViewModel(null, stateHolder, addTodo, updateTodo, getTodoById)
 
         viewModel.state.value.onSave()
         advanceUntilIdle()
@@ -91,10 +95,11 @@ class AddEditTodoViewModelTest {
     @Test
     fun testSaveNewTodoSuccess() = runTest {
         val port = FakeTodoPort()
-        val stateHolder = AddEditStateHolderImpl()
+        val stateHolder = AddEditTodoStateHolderImpl()
         val addTodo = AddTodoUseCase(port, FakeDevicePort())
         val updateTodo = UpdateTodoUseCase(port)
-        val viewModel = AddEditTodoViewModel(null, stateHolder, addTodo, updateTodo, port)
+        val getTodoById = GetTodoByIdUseCase(port)
+        val viewModel = AddEditTodoViewModel(null, stateHolder, addTodo, updateTodo, getTodoById)
 
         viewModel.state.value.onTitleChange("New Task")
         advanceUntilIdle()
@@ -106,6 +111,6 @@ class AddEditTodoViewModelTest {
         assertTrue(viewModel.state.value.isSaved)
         assertEquals(1, port.items.size)
         assertEquals("New Task", port.items[0].title)
-        assertEquals(AddEditNavigationEvent.NavigateBack, viewModel.navEvents.first())
+        assertEquals(AddEditTodoViewModelEvents.NavigateUp, viewModel.navEvents.first())
     }
 }

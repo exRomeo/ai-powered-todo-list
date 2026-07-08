@@ -16,35 +16,32 @@ class TodoPortImpl(
         return localSource.observeTodos(ownerDeviceId)
     }
 
-    override suspend fun getTodoById(id: String): TodoItem? {
-        return localSource.getTodoById(id)
+    override suspend fun getTodoById(id: String): Result<TodoItem> {
+        return runCatching {
+            val item = localSource.getTodoById(id)
+            if (item != null) item else throw NoSuchElementException("Todo with id $id not found")
+        }
     }
 
     override suspend fun saveTodo(todo: TodoItem): Result<Unit> {
-        return try {
+        return runCatching {
             localSource.upsertTodo(todo)
             remoteSource.pushTodo(todo) // Silently fails if offline
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Result.failure(e)
         }
     }
 
     override suspend fun deleteTodo(id: String): Result<Unit> {
-        return try {
+        return runCatching {
             localSource.deleteTodo(id)
             val remoteRes = remoteSource.deleteRemoteTodo(id)
             if (remoteRes.isSuccess) {
                 localSource.clearPendingDeletion(id)
             }
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Result.failure(e)
         }
     }
 
     override suspend fun syncOfflineDeletions(): Result<Unit> {
-        return try {
+        return runCatching {
             val pendingIds = localSource.getPendingDeletionIds()
             for (id in pendingIds) {
                 val res = remoteSource.deleteRemoteTodo(id)
@@ -52,14 +49,11 @@ class TodoPortImpl(
                     localSource.clearPendingDeletion(id)
                 }
             }
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Result.failure(e)
         }
     }
 
     override suspend fun pullRemoteTodos(ownerDeviceId: String): Result<Unit> {
-        return try {
+        return runCatching {
             val remoteRes = remoteSource.fetchRemoteTodos(ownerDeviceId)
             if (remoteRes.isSuccess) {
                 val remoteList = remoteRes.getOrDefault(emptyList())
@@ -72,9 +66,6 @@ class TodoPortImpl(
                     }
                 }
             }
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Result.failure(e)
         }
     }
 }
