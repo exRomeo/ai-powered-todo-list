@@ -10,11 +10,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -27,7 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.todo.modules.todolist.frameworksndrivers.ui.models.TodoListUiState
+import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.components.EmptyTodoState
 import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.components.TodoCard
+import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.components.TodoListLoading
 import com.example.todo.modules.todolist.interfaceadapters.viewmodel.TodoListViewModel
 import com.example.todo.modules.todolist.interfaceadapters.viewmodel.events.TodoListViewModelEvents
 import org.koin.androidx.compose.koinViewModel
@@ -62,7 +62,7 @@ fun TodoListScreen(
 fun TodoListContent(state: TodoListUiState) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("My Todos (Offline-First)") })
+            TopAppBar(title = { Text("My Todos") })
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { state.onAddClick() }) {
@@ -76,18 +76,14 @@ fun TodoListContent(state: TodoListUiState) {
                 .padding(padding)
         ) {
             if (state.isLoading) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                TodoListLoading(modifier = Modifier.padding(16.dp))
             } else if (state.todos.isEmpty()) {
-                Text(
-                    text = "No todos yet. Tap + to add one!",
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.align(Alignment.Center)
-                )
+                EmptyTodoState(modifier = Modifier.align(Alignment.Center))
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(state.todos, key = { it.id }) { todo ->
                         TodoCard(todo = todo)

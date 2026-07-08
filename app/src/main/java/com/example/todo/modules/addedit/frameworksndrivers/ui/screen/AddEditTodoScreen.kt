@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
@@ -29,7 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.todo.entity.models.Priority
+import com.example.todo.common.entity.models.Priority
 import com.example.todo.modules.addedit.frameworksndrivers.ui.models.AddEditUiState
 import com.example.todo.modules.addedit.frameworksndrivers.ui.screen.components.ColorPicker
 import com.example.todo.modules.addedit.interfaceadapters.viewmodel.AddEditTodoViewModel
@@ -87,6 +88,7 @@ fun AddEditContent(state: AddEditUiState, isEditing: Boolean) {
                 onValueChange = { state.onTitleChange(it) },
                 label = { Text("Title") },
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             OutlinedTextField(
@@ -94,9 +96,10 @@ fun AddEditContent(state: AddEditUiState, isEditing: Boolean) {
                 onValueChange = { state.onDescriptionChange(it) },
                 label = { Text("Description") },
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
                 minLines = 3
             )
-            Text("Priority", style = MaterialTheme.typography.titleSmall)
+            Text("PRIORITY", style = MaterialTheme.typography.titleSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Priority.entries.forEach { prio ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -104,11 +107,14 @@ fun AddEditContent(state: AddEditUiState, isEditing: Boolean) {
                             selected = state.priority == prio,
                             onClick = { state.onPriorityChange(prio) }
                         )
-                        Text(prio.name)
+                        Text(
+                            text = prio.name.lowercase().replaceFirstChar { it.titlecase() },
+                            style = MaterialTheme.typography.labelMedium
+                        )
                     }
                 }
             }
-            Text("Color Tag", style = MaterialTheme.typography.titleSmall)
+            Text("COLOR TAG", style = MaterialTheme.typography.titleSmall)
             ColorPicker(
                 selectedColorCode = state.colorCode,
                 onColorSelected = { state.onColorChange(it) }
@@ -123,7 +129,10 @@ fun AddEditContent(state: AddEditUiState, isEditing: Boolean) {
             Spacer(modifier = Modifier.weight(1f))
             Button(
                 onClick = { state.onSave() },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(12.dp)
             ) {
                 Text("Save Todo")
             }
