@@ -1,11 +1,11 @@
 package com.example.todo.frameworksndrivers.ui
 
-import com.example.todo.entity.TodoItem
-import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.ui.screen.AddEditTodoStateHolderImpl
-import com.example.todo.frameworksndrivers.ui.screen.TodoListStateHolderImpl
-import com.example.todo.interfaceadapters.port.events.AddEditTodoStateHolderEvents
-import com.example.todo.interfaceadapters.port.events.TodoListStateHolderEvents
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.modules.addedit.frameworksndrivers.ui.screen.AddEditTodoStateHolderImpl
+import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.TodoListStateHolderImpl
+import com.example.todo.modules.addedit.interfaceadapters.port.events.AddEditTodoStateHolderEvents
+import com.example.todo.modules.todolist.interfaceadapters.port.events.TodoListStateHolderEvents
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest

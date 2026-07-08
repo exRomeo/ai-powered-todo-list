@@ -6,9 +6,10 @@ import com.example.todo.modules.addedit.frameworksndrivers.ui.models.AddEditUiSt
 import com.example.todo.modules.addedit.interfaceadapters.port.AddEditTodoStateHolder
 import com.example.todo.modules.addedit.interfaceadapters.port.events.AddEditTodoStateHolderEvents
 import com.example.todo.modules.addedit.interfaceadapters.viewmodel.events.AddEditTodoViewModelEvents
-import com.example.todo.usecase.AddTodoUseCase
-import com.example.todo.usecase.GetTodoByIdUseCase
-import com.example.todo.usecase.UpdateTodoUseCase
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.usecase.AddTodoUseCase
+import com.example.todo.common.usecase.GetTodoByIdUseCase
+import com.example.todo.common.usecase.UpdateTodoUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,7 +33,7 @@ class AddEditTodoViewModel(
     val navEvents: Flow<AddEditTodoViewModelEvents> = _navEvents.receiveAsFlow()
 
     private var currentTodoId: String? = todoId
-    private var originalTodo: com.example.todo.entity.TodoItem? = null
+    private var originalTodo: TodoItem? = null
 
     init {
         observeEvents()

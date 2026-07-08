@@ -1,6 +1,6 @@
 package com.example.todo.modules.todolist.frameworksndrivers.ui.screen
 
-import com.example.todo.entity.TodoItem
+import com.example.todo.common.entity.TodoItem
 import com.example.todo.modules.todolist.frameworksndrivers.ui.models.TodoListUiState
 import com.example.todo.modules.todolist.frameworksndrivers.ui.models.TodoUiModel
 import com.example.todo.modules.todolist.interfaceadapters.port.TodoListStateHolder

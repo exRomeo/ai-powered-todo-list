@@ -1,14 +1,15 @@
 package com.example.todo.interfaceadapters.viewmodel
 
-import com.example.todo.entity.TodoItem
-import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.ui.screen.TodoListStateHolderImpl
-import com.example.todo.usecase.DeleteTodoUseCase
-import com.example.todo.usecase.GetTodosUseCase
-import com.example.todo.usecase.SyncTodosUseCase
-import com.example.todo.usecase.UpdateTodoUseCase
-import com.example.todo.usecase.port.DevicePort
-import com.example.todo.usecase.port.TodoPort
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.TodoListStateHolderImpl
+import com.example.todo.modules.todolist.interfaceadapters.viewmodel.TodoListViewModel
+import com.example.todo.common.usecase.DeleteTodoUseCase
+import com.example.todo.common.usecase.GetTodosUseCase
+import com.example.todo.common.usecase.SyncTodosUseCase
+import com.example.todo.common.usecase.UpdateTodoUseCase
+import com.example.todo.common.usecase.port.DevicePort
+import com.example.todo.common.usecase.port.TodoPort
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow

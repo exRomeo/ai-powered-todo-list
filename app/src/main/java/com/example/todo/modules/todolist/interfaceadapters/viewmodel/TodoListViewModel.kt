@@ -2,15 +2,15 @@ package com.example.todo.modules.todolist.interfaceadapters.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.todo.entity.TodoItem
+import com.example.todo.common.entity.TodoItem
 import com.example.todo.modules.todolist.frameworksndrivers.ui.models.TodoListUiState
 import com.example.todo.modules.todolist.interfaceadapters.port.TodoListStateHolder
 import com.example.todo.modules.todolist.interfaceadapters.port.events.TodoListStateHolderEvents
 import com.example.todo.modules.todolist.interfaceadapters.viewmodel.events.TodoListViewModelEvents
-import com.example.todo.usecase.DeleteTodoUseCase
-import com.example.todo.usecase.GetTodosUseCase
-import com.example.todo.usecase.SyncTodosUseCase
-import com.example.todo.usecase.UpdateTodoUseCase
+import com.example.todo.common.usecase.DeleteTodoUseCase
+import com.example.todo.common.usecase.GetTodosUseCase
+import com.example.todo.common.usecase.SyncTodosUseCase
+import com.example.todo.common.usecase.UpdateTodoUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow

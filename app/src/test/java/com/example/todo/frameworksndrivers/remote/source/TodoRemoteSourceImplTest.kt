@@ -1,9 +1,10 @@
 package com.example.todo.frameworksndrivers.remote.source
 
-import com.example.todo.entity.TodoItem
-import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.models.TodoFirestoreDto
-import com.example.todo.frameworksndrivers.remote.firestore.FirestoreService
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.common.frameworksndrivers.models.TodoFirestoreDto
+import com.example.todo.common.frameworksndrivers.remote.firestore.FirestoreService
+import com.example.todo.common.frameworksndrivers.remote.source.TodoRemoteSourceImpl
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test

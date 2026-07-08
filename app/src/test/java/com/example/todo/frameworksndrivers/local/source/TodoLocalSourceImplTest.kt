@@ -1,11 +1,12 @@
 package com.example.todo.frameworksndrivers.local.source
 
-import com.example.todo.entity.TodoItem
-import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.local.room.PendingDeletionDao
-import com.example.todo.frameworksndrivers.local.room.TodoDao
-import com.example.todo.frameworksndrivers.models.PendingDeletionEntity
-import com.example.todo.frameworksndrivers.models.TodoRoomEntity
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.common.frameworksndrivers.local.room.PendingDeletionDao
+import com.example.todo.common.frameworksndrivers.local.room.TodoDao
+import com.example.todo.common.frameworksndrivers.models.PendingDeletionEntity
+import com.example.todo.common.frameworksndrivers.models.TodoRoomEntity
+import com.example.todo.common.frameworksndrivers.local.source.TodoLocalSourceImpl
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest

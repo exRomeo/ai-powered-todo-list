@@ -1,9 +1,10 @@
 package com.example.todo.usecase
 
-import com.example.todo.entity.TodoItem
-import com.example.todo.entity.models.Priority
-import com.example.todo.usecase.port.DevicePort
-import com.example.todo.usecase.port.TodoPort
+import com.example.todo.common.usecase.AddTodoUseCase
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.common.usecase.port.DevicePort
+import com.example.todo.common.usecase.port.TodoPort
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest

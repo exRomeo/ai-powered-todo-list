@@ -1,14 +1,15 @@
 package com.example.todo.interfaceadapters.viewmodel
 
-import com.example.todo.entity.TodoItem
-import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.ui.screen.AddEditTodoStateHolderImpl
-import com.example.todo.usecase.AddTodoUseCase
-import com.example.todo.usecase.GetTodoByIdUseCase
-import com.example.todo.usecase.UpdateTodoUseCase
-import com.example.todo.usecase.port.DevicePort
-import com.example.todo.usecase.port.TodoPort
-import com.example.todo.interfaceadapters.viewmodel.events.AddEditTodoViewModelEvents
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.modules.addedit.frameworksndrivers.ui.screen.AddEditTodoStateHolderImpl
+import com.example.todo.modules.addedit.interfaceadapters.viewmodel.AddEditTodoViewModel
+import com.example.todo.common.usecase.AddTodoUseCase
+import com.example.todo.common.usecase.GetTodoByIdUseCase
+import com.example.todo.common.usecase.UpdateTodoUseCase
+import com.example.todo.common.usecase.port.DevicePort
+import com.example.todo.common.usecase.port.TodoPort
+import com.example.todo.modules.addedit.interfaceadapters.viewmodel.events.AddEditTodoViewModelEvents
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -21,7 +22,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test

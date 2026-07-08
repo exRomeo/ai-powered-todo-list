@@ -1,9 +1,10 @@
 package com.example.todo.interfaceadapters.gateway
 
-import com.example.todo.entity.TodoItem
-import com.example.todo.entity.models.Priority
-import com.example.todo.interfaceadapters.port.TodoLocalSource
-import com.example.todo.interfaceadapters.port.TodoRemoteSource
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.common.interfaceadapters.port.TodoLocalSource
+import com.example.todo.common.interfaceadapters.port.TodoRemoteSource
+import com.example.todo.common.interfaceadapters.gateway.TodoPortImpl
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest

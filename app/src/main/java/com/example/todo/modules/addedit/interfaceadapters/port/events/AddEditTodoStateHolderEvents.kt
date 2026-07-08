@@ -1,6 +1,6 @@
 package com.example.todo.modules.addedit.interfaceadapters.port.events
 
-import com.example.todo.entity.models.Priority
+import com.example.todo.common.entity.models.Priority
 
 sealed interface AddEditTodoStateHolderEvents {
     data object BackClicked : AddEditTodoStateHolderEvents

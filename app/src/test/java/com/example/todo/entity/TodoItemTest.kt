@@ -1,7 +1,8 @@
 package com.example.todo.entity
 
-import com.example.todo.entity.models.Priority
-import com.example.todo.entity.models.TodoCategory
+import com.example.todo.common.entity.TodoItem
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.common.entity.models.TodoCategory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

@@ -1,6 +1,6 @@
 package com.example.todo.modules.addedit.frameworksndrivers.ui.models
 
-import com.example.todo.entity.models.Priority
+import com.example.todo.common.entity.models.Priority
 
 data class AddEditUiState(
     val isLoading: Boolean = false,

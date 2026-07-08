@@ -4,10 +4,10 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.todo.entity.models.Priority
-import com.example.todo.frameworksndrivers.ui.components.TodoCard
-import com.example.todo.frameworksndrivers.ui.model.TodoUiModel
-import com.example.todo.ui.theme.TodoTheme
+import com.example.todo.common.entity.models.Priority
+import com.example.todo.modules.todolist.frameworksndrivers.ui.screen.components.TodoCard
+import com.example.todo.modules.todolist.frameworksndrivers.ui.models.TodoUiModel
+import com.example.todo.common.ui.theme.TodoTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
