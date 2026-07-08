@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import com.example.todo.frameworksndrivers.ui.navigation.TodoNavHost
-import com.example.todo.ui.theme.TodoTheme
+import com.example.todo.common.frameworksndrivers.ui.navigation.TodoNavHost
+import com.example.todo.common.ui.theme.TodoTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
